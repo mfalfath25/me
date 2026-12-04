@@ -32,6 +32,8 @@ const posts = defineCollection({
       tags: tagRefs,
       series: reference('series').nullish(),
       seriesOrder: z.number().int().nullish(),
+      audio: optionalText,
+      audioTitle: optionalText,
     }),
 });
 

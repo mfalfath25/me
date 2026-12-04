@@ -1,6 +1,7 @@
 ---
 import { getImage } from 'astro:assets';
 
+import AudioPlayer from '@/components/media/AudioPlayer.astro';
 import ResponsiveImage from '@/components/media/ResponsiveImage.astro';
 import TagList from '@/components/content/TagList.astro';
 import TranslationNotice from '@/components/content/TranslationNotice.astro';
@@ -81,6 +82,8 @@ const coverForLd = post.cover ? (await getImage({ src: post.cover, width: 1200, 
         </p>
       )}
     </header>
+
+    {post.audio && <AudioPlayer src={post.audio} title={post.audioTitle} locale={locale} />}
 
     {post.cover && (
       <ResponsiveImage

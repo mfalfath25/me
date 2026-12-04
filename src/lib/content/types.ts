@@ -54,6 +54,8 @@ export interface Post extends Publishable, Translatable {
   coverAlt: string;
   tags: TagSummary[];
   series: (SeriesSummary & { order: number | null }) | null;
+  audio: string | null;
+  audioTitle: string | null;
   render: () => Promise<RenderedBody>;
 }
 

@@ -28,6 +28,8 @@ export async function listPosts(locale: Locale): Promise<Post[]> {
         coverAlt: d.coverAlt?.trim() || d.title,
         tags: await resolveTags(d.tags),
         series: series ? { slug: series.slug, title: series.title, order: d.seriesOrder ?? null } : null,
+        audio: d.audio?.trim() || null,
+        audioTitle: d.audioTitle?.trim() || null,
         render: () => render(entry),
       } satisfies Post;
     }),

@@ -85,6 +85,16 @@ const postSchema = (translation: boolean) => ({
   tags: tagsField,
   series: fields.relationship({ label: 'Series', collection: 'series' }),
   seriesOrder: fields.integer({ label: 'Position in series' }),
+  audio: fields.file({
+    label: 'Audio',
+    description: 'Optional audio track for this post. Autoplays at 50% volume when permitted.',
+    directory: 'public/audio/posts',
+    publicPath: '/audio/posts/',
+  }),
+  audioTitle: fields.text({
+    label: 'Audio title',
+    description: 'Optional track label shown beside the player.',
+  }),
   body: body('Body', 'posts'),
 });
 

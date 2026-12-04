@@ -13,6 +13,7 @@ export const FROST_SELECTOR = [
   '.row__body',
   '.prose',
   '.article__head',
+  '.audio-player',
   '.article__foot',
   '.work__text',
   '.links__body',

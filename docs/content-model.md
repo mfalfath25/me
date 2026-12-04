@@ -14,6 +14,7 @@ Common to Posts, Works, Photos and Links: `publishedAt` (date; future dates stay
 | cover, coverAlt     | Optional; also used as the share image                      |
 | tags                | Shared Tags                                                 |
 | series, seriesOrder | Optional Series membership and position                     |
+| audio, audioTitle   | Optional audio file (`/audio/posts/…`) and track label      |
 | body                | Markdoc. Images go to `src/assets/posts/`.                  |
 
 ## Work: `src/content/works/{en,id}/<slug>.mdoc`
