@@ -123,6 +123,7 @@ function bindPlayer(root: HTMLElement): void {
   syncProgress();
   syncVolume();
 
+  if (root.dataset.autoplay === 'false') return;
   void audio.play().catch(() => {
     // Unmuted autoplay is blocked on fresh loads in most browsers until a user gesture.
     syncPlayback();

@@ -20,6 +20,17 @@ export default defineMarkdocConfig({
   tags: {
     // Internal cross-reference: {% ref kind="post" slug="hello-world" label="optional text" /%}
     // Resolved at build time; a broken reference fails the build.
+    // Media from the Studio's Video / Audio blocks: {% video src="/media/<slug>/x.mp4" caption="…" /%}
+    video: {
+      render: component('./src/components/markdoc/MarkdocVideo.astro'),
+      selfClosing: true,
+      attributes: { src: { type: String, required: true }, caption: { type: String } },
+    },
+    audio: {
+      render: component('./src/components/markdoc/MarkdocAudio.astro'),
+      selfClosing: true,
+      attributes: { src: { type: String, required: true }, title: { type: String } },
+    },
     ref: {
       render: component('./src/components/markdoc/Ref.astro'),
       selfClosing: true,

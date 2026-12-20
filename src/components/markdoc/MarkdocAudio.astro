@@ -1,0 +1,14 @@
+---
+/** Markdoc `{% audio src="/media/<slug>/x.mp3" title="…" /%}` → the site's audio player, without autoplay. */
+import AudioPlayer from '@/components/media/AudioPlayer.astro';
+import { DEFAULT_LOCALE, isLocale } from '@/i18n/config';
+
+interface Props {
+  src: string;
+  title?: string;
+}
+const { src, title } = Astro.props;
+const locale = isLocale(Astro.currentLocale) ? Astro.currentLocale : DEFAULT_LOCALE;
+---
+
+<AudioPlayer src={src} title={title} locale={locale} autoplay={false} />

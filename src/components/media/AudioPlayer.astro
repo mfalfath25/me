@@ -1,6 +1,7 @@
 ---
 /**
- * Minimalistic post audio player. Sets 50% volume before attempting autoplay on load;
+ * Minimalistic post audio player. Sets 50% volume before attempting autoplay on load (unless
+ * `autoplay={false}`, as for audio inside a body);
  * falls back to a native `<audio controls>` element when scripting is off.
  */
 import type { Locale } from '@/i18n/config';
@@ -10,8 +11,9 @@ interface Props {
   src: string;
   title?: string | null;
   locale: Locale;
+  autoplay?: boolean;
 }
-const { src, title, locale } = Astro.props;
+const { src, title, locale, autoplay = true } = Astro.props;
 ---
 
 <div
@@ -20,6 +22,7 @@ const { src, title, locale } = Astro.props;
   aria-label={t(locale, 'audio.label')}
   data-audio-player
   data-default-volume="0.5"
+  data-autoplay={String(autoplay)}
 >
   {title && <p class="audio-player__title">{title}</p>}
   <audio class="audio-player__fallback" controls src={src} preload="metadata" data-audio-el />

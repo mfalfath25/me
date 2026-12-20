@@ -6,16 +6,16 @@ Common to Posts, Works, Photos and Links: `publishedAt` (date; future dates stay
 
 ## Post: `src/content/posts/{en,id}/<slug>.mdoc`
 
-| Field               | Notes                                                       |
-| ------------------- | ----------------------------------------------------------- |
-| title, slug         | Slug is the URL. A Translation must reuse the English slug. |
-| description         | SEO description, ≤ 200 chars                                |
-| updatedAt           | Optional, for meaningful revisions                          |
-| cover, coverAlt     | Optional; also used as the share image                      |
-| tags                | Shared Tags                                                 |
-| series, seriesOrder | Optional Series membership and position                     |
-| audio, audioTitle   | Optional audio file (`/audio/posts/…`) and track label      |
-| body                | Markdoc. Images go to `src/assets/posts/`.                  |
+| Field               | Notes                                                                                                                                                     |
+| ------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| title, slug         | Slug is the URL. A Translation must reuse the English slug.                                                                                               |
+| description         | SEO description, ≤ 200 chars                                                                                                                              |
+| updatedAt           | Optional, for meaningful revisions                                                                                                                        |
+| cover, coverAlt     | Optional; also used as the share image                                                                                                                    |
+| tags                | Shared Tags                                                                                                                                               |
+| series, seriesOrder | Optional Series membership and position                                                                                                                   |
+| audio, audioTitle   | Optional audio file (`/audio/posts/…`) and track label                                                                                                    |
+| body                | Markdoc. Images go to `src/assets/posts/`; Video and Audio blocks (`{% video %}`, `{% audio %}`) to `public/media/<slug>/`, served as-is, ≤ 25 MiB a file |
 
 ## Work: `src/content/works/{en,id}/<slug>.mdoc`
 
@@ -54,4 +54,6 @@ Singletons: `title`, `description`, body.
 
 ## Internal links
 
-Inside any Markdoc body: `{% ref kind="post" slug="hello-world" /%}` (optionally `label="…"`). Kinds: post, work, photo, link, album, tag, series. In the Studio, insert it with the **Internal link** component. Broken references fail the build. These links are also the data for a future connection graph.
+Inside any Markdoc body: `{% ref kind="post" slug="hello-world" /%}` (optionally `label="…"`). Kinds: post, work, photo, link, album, tag, series. In the Studio, insert it with the **Internal link** component. Broken references fail the build. These links are also edges on the Graph.
+
+Media, also inside any body: `{% video src="/media/<slug>/clip.mp4" caption="…" /%}` and `{% audio src="/media/<slug>/track.mp3" title="…" /%}`. In the Studio, insert the **Video** or **Audio** block and upload the file; it lands in `public/media/<slug>/` (the tag reads `src="/media/<slug>/clip.mp4"`) and is served as-is (no transcoding, so compress first; Workers caps a file at 25 MiB). Video plays in the native player at the text's width; audio uses the site's audio player and, unlike the post's own track, never autoplays.

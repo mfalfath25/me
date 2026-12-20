@@ -1,0 +1,13 @@
+---
+/** Markdoc `{% video src="/media/<slug>/x.mp4" caption="…" /%}` → a native player at the text's width. */
+interface Props {
+  src: string;
+  caption?: string;
+}
+const { src, caption } = Astro.props;
+---
+
+<figure class="media">
+  <video src={src} controls playsinline preload="metadata"></video>
+  {caption && <figcaption>{caption}</figcaption>}
+</figure>

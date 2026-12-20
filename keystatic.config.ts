@@ -5,7 +5,7 @@
  * Change both together; see docs/content-model.md.
  */
 import { collection, config, fields, singleton } from '@keystatic/core';
-import { inline } from '@keystatic/core/content-components';
+import { block, inline } from '@keystatic/core/content-components';
 
 const REPO = 'mfalfath25/me' as const;
 
@@ -38,6 +38,27 @@ const refComponent = inline({
   },
 });
 
+// Media in a body is served as-is from public/media/<slug>/ (Workers caps a file at 25 MiB).
+const media = { directory: 'public/media', publicPath: '/media/' };
+
+const videoComponent = block({
+  label: 'Video',
+  description: 'A video file with player controls (MP4 or WebM)',
+  schema: {
+    src: fields.file({ label: 'Video file', ...media, validation: { isRequired: true } }),
+    caption: fields.text({ label: 'Caption (optional)' }),
+  },
+});
+
+const audioComponent = block({
+  label: 'Audio',
+  description: 'An audio file in the site player (MP3, M4A or OGG)',
+  schema: {
+    src: fields.file({ label: 'Audio file', ...media, validation: { isRequired: true } }),
+    title: fields.text({ label: 'Track title (optional)' }),
+  },
+});
+
 const body = (label: string, assetDir: string, depth = 3) =>
   fields.markdoc({
     label,
@@ -45,7 +66,7 @@ const body = (label: string, assetDir: string, depth = 3) =>
       image: assets(assetDir, depth),
       heading: [2, 3, 4],
     },
-    components: { ref: refComponent },
+    components: { ref: refComponent, video: videoComponent, audio: audioComponent },
   });
 
 const titleAndSlug = (translation: boolean) =>

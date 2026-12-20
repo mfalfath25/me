@@ -1710,6 +1710,13 @@ body::after {
 .prose figure {
   margin-inline: 0;
 }
+/* A video from the body's Video block: the text's width, the video's own shape. */
+.prose video {
+  display: block;
+  inline-size: 100%;
+  block-size: auto;
+  background: var(--color-rule);
+}
 .prose figcaption {
   margin-block-start: var(--space-xs);
   color: var(--color-muted);
