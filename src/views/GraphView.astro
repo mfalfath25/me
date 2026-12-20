@@ -1,0 +1,63 @@
+---
+import type { Locale } from '@/i18n/config';
+import { alternatesFor } from '@/i18n/paths';
+import { t } from '@/i18n/ui';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getGraph } from '@/lib/content';
+import { breadcrumbLd } from '@/lib/seo/jsonld';
+
+interface Props {
+  locale: Locale;
+}
+const { locale } = Astro.props;
+const title = t(locale, 'graph.title');
+const graph = await getGraph(locale, {
+  writing: t(locale, 'nav.writing'),
+  archive: t(locale, 'nav.archive'),
+  works: t(locale, 'nav.works'),
+});
+// Inside a <script>, `<` must not start a closing tag.
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+---
+
+<BaseLayout
+  title={title}
+  description={t(locale, 'graph.description')}
+  locale={locale}
+  alternates={alternatesFor(Astro.url.pathname)}
+  jsonLd={[breadcrumbLd(Astro.site!, [{ name: title, path: Astro.url.pathname }])]}
+>
+  <header class="page-head">
+    <h1 class="title title--menu">{title}</h1>
+    <p class="lede">{t(locale, 'graph.description')}</p>
+  </header>
+  <section class="graph" data-graph>
+    <script type="application/json" set:html={json} />
+    <div class="graph__stage" aria-hidden="true">
+      <canvas class="graph__dots"></canvas>
+      <canvas class="graph__labels"></canvas>
+    </div>
+    <div class="graph__hint">
+      <p>{t(locale, 'graph.hint')}</p>
+      <ul class="graph__legend" aria-hidden="true">
+        {(['writing', 'archive', 'works'] as const).map((family) => (
+          <li data-family={family}>{t(locale, `nav.${family}`)}</li>
+        ))}
+      </ul>
+    </div>
+    <ul class="graph__list">
+      {graph.nodes.map((node) => (
+        <li>
+          <a href={node.href} data-node={node.id}>
+            {node.title}
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <script>
+    import { initGraph } from '@/scripts/graph-field';
+    const root = document.querySelector<HTMLElement>('[data-graph]');
+    if (root) initGraph(root);
+  </script>
+</BaseLayout>

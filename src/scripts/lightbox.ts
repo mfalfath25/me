@@ -339,4 +339,26 @@ export function initLightbox() {
     event.preventDefault();
     void openLightbox(card, labels);
   });
+
+  // A link to `#photo-<slug>` (as from the Graph) opens that photo in the slideshow. Bring the card
+  // into view first and let its lazy image load, so the morph starts from a real card.
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    if (!id.startsWith('photo-')) return;
+    const card = document.getElementById(id)?.querySelector<HTMLAnchorElement>('a[data-lightbox]');
+    if (!card) return;
+    card.scrollIntoView({ block: 'center' });
+    const img = card.querySelector('img');
+    const loaded =
+      img && !img.complete
+        ? new Promise((resolve) => {
+            img.addEventListener('load', resolve, { once: true });
+            img.addEventListener('error', resolve, { once: true });
+            setTimeout(resolve, 1500);
+          })
+        : Promise.resolve();
+    void loaded.then(() => wait(120)).then(() => openLightbox(card, labels));
+  };
+  openFromHash();
+  window.addEventListener('hashchange', openFromHash);
 }

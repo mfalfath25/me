@@ -16,6 +16,8 @@ export const FROST_SELECTOR = [
   '.audio-player',
   '.article__foot',
   '.work__text',
+  '.graph__stage',
+  '.graph__hint',
   '.links__body',
   '.shot__caption',
   '.notice',

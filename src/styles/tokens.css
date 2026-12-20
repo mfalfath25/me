@@ -138,6 +138,22 @@
   --color-bamboo-warm-3: oklch(51% 0.11 135);
   --bamboo-strength: 0.85;
 
+  /* The Graph page, read by src/scripts/graph-field.ts: one tone family per section (Writing,
+     Archive, Works) and what is lit (hot: tags, sparks, the hovered node and its neighbours),
+     each faint to strong. */
+  --color-graph-writing-1: oklch(80% 0.05 290);
+  --color-graph-writing-2: oklch(52% 0.12 285);
+  --color-graph-writing-3: oklch(30% 0.1 280);
+  --color-graph-archive-1: oklch(82% 0.06 65);
+  --color-graph-archive-2: oklch(58% 0.12 55);
+  --color-graph-archive-3: oklch(36% 0.09 45);
+  --color-graph-works-1: oklch(80% 0.05 205);
+  --color-graph-works-2: oklch(52% 0.1 210);
+  --color-graph-works-3: oklch(30% 0.07 220);
+  --color-graph-hot-1: oklch(80% 0.1 30);
+  --color-graph-hot-2: oklch(62% 0.19 355);
+  --color-graph-hot-3: oklch(45% 0.17 345);
+
   /* The koi pond under the page, drawn in ASCII by src/scripts/koi-pond.ts: caustic light on the
      water, the shadows under fish, stones, leaves, lily pads and their blooms, and the five koi
      colours. On cream the paper is the light, so every ink is darker than the paper. */
@@ -229,6 +245,18 @@
   --color-bamboo-warm-2: oklch(55% 0.1 128);
   --color-bamboo-warm-3: oklch(76% 0.12 122);
   --bamboo-strength: 0.8;
+  --color-graph-writing-1: oklch(34% 0.07 265);
+  --color-graph-writing-2: oklch(58% 0.12 262);
+  --color-graph-writing-3: oklch(84% 0.07 255);
+  --color-graph-archive-1: oklch(36% 0.06 65);
+  --color-graph-archive-2: oklch(64% 0.12 70);
+  --color-graph-archive-3: oklch(88% 0.08 80);
+  --color-graph-works-1: oklch(34% 0.07 310);
+  --color-graph-works-2: oklch(58% 0.13 310);
+  --color-graph-works-3: oklch(84% 0.07 315);
+  --color-graph-hot-1: oklch(45% 0.1 125);
+  --color-graph-hot-2: oklch(72% 0.17 123);
+  --color-graph-hot-3: oklch(94% 0.1 118);
   --color-pond-water: oklch(58% 0.07 180);
   --color-pond-deep: oklch(9% 0.015 180);
   --color-pond-stone: oklch(40% 0.02 150);
@@ -305,6 +333,18 @@
     --color-bamboo-warm-2: oklch(55% 0.1 128);
     --color-bamboo-warm-3: oklch(76% 0.12 122);
     --bamboo-strength: 0.8;
+    --color-graph-writing-1: oklch(34% 0.07 265);
+    --color-graph-writing-2: oklch(58% 0.12 262);
+    --color-graph-writing-3: oklch(84% 0.07 255);
+    --color-graph-archive-1: oklch(36% 0.06 65);
+    --color-graph-archive-2: oklch(64% 0.12 70);
+    --color-graph-archive-3: oklch(88% 0.08 80);
+    --color-graph-works-1: oklch(34% 0.07 310);
+    --color-graph-works-2: oklch(58% 0.13 310);
+    --color-graph-works-3: oklch(84% 0.07 315);
+    --color-graph-hot-1: oklch(45% 0.1 125);
+    --color-graph-hot-2: oklch(72% 0.17 123);
+    --color-graph-hot-3: oklch(94% 0.1 118);
     --color-pond-water: oklch(58% 0.07 180);
     --color-pond-deep: oklch(9% 0.015 180);
     --color-pond-stone: oklch(40% 0.02 150);

@@ -90,7 +90,7 @@ const coverForLd = post.cover ? (await getImage({ src: post.cover, width: 1200, 
         src={post.cover}
         alt={post.coverAlt}
         widths={[640, 1024, 1600]}
-        sizes="(min-width: 1024px) 960px, 100vw"
+        sizes="(min-width: 768px) 68ch, 100vw"
         priority
         class="article__cover"
       />

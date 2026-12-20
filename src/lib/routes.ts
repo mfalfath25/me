@@ -14,6 +14,7 @@ export const routes = {
   works: () => '/works',
   work: (slug: string) => `/works/${slug}`,
   tag: (slug: string) => `/tags/${slug}`,
+  graph: () => '/graph',
   readme: () => '/readme',
   rss: () => '/rss.xml',
 } as const;

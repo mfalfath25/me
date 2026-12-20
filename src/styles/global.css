@@ -143,6 +143,8 @@ button {
   .audio-player,
   .article__foot,
   .work__text,
+  .graph__stage,
+  .graph__hint,
   .links__body,
   .shot__caption,
   .notice,
@@ -166,6 +168,8 @@ button {
   .audio-player,
   .article__foot,
   .work__text,
+  .graph__stage,
+  .graph__hint,
   .links__body,
   .shot__caption,
   .notice,
@@ -212,6 +216,8 @@ html.frost-in-field
     .article__head,
     .article__foot,
     .work__text,
+    .graph__stage,
+    .graph__hint,
     .links__body,
     .shot__caption,
     .notice,
@@ -1448,9 +1454,11 @@ body::after {
   transition-duration: var(--dur-press);
 }
 
+/* As wide as the text below it, no wider. */
 .article__cover {
   margin-block-start: var(--space-lg);
   inline-size: 100%;
+  max-inline-size: 64ch;
 }
 
 /* Minimalistic post audio player: sits on one quiet hairline strip under the post head. */
@@ -1886,4 +1894,112 @@ body::after {
 .presets__item input:focus-visible {
   outline: 2px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* --------------------------------------------------------- graph */
+
+.graph {
+  display: grid;
+  padding: 0 var(--inset) var(--inset);
+}
+.graph__stage {
+  position: relative;
+  block-size: max(420px, calc(100dvh - var(--cell) * 3));
+  cursor: grab;
+  touch-action: none;
+  opacity: 0;
+  transition: opacity var(--dur-field-in) var(--ease-out);
+}
+.graph__stage.is-live {
+  opacity: 1;
+}
+.graph__stage.is-pointing {
+  cursor: pointer;
+}
+.graph__stage.is-grabbing {
+  cursor: grabbing;
+}
+.graph__stage canvas {
+  position: absolute;
+  inset: 0;
+  inline-size: 100%;
+  block-size: 100%;
+}
+.graph__dots {
+  image-rendering: pixelated;
+}
+.graph__hint {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2xs) var(--space-md);
+  justify-self: start;
+  margin-block-start: var(--space-sm);
+  color: var(--color-muted);
+}
+.graph__hint p {
+  margin: 0;
+}
+/* Key to the families: each swatch takes its hub's shape and middle tone. */
+.graph__legend {
+  display: flex;
+  gap: var(--space-sm);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.graph__legend li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2xs);
+}
+.graph__legend li::before {
+  content: '';
+  inline-size: 0.6em;
+  block-size: 0.6em;
+  background: var(--swatch);
+}
+.graph__legend [data-family='writing'] {
+  --swatch: var(--color-graph-writing-2);
+}
+.graph__legend [data-family='writing']::before {
+  border-radius: 50%;
+}
+.graph__legend [data-family='archive'] {
+  --swatch: var(--color-graph-archive-2);
+}
+.graph__legend [data-family='works'] {
+  --swatch: var(--color-graph-works-2);
+}
+.graph__legend [data-family='works']::before {
+  rotate: 45deg;
+  scale: 0.85;
+}
+.graph__list {
+  display: grid;
+  gap: var(--space-2xs);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+/* Without script the list is the page; with it, the list stays for screen readers and the keyboard. */
+html:not(.js) :is(.graph__stage, .graph__hint) {
+  display: none;
+}
+.js .graph__list {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+@media (max-width: 47.99rem) {
+  .graph__stage {
+    block-size: 70dvh;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .graph__stage {
+    transition: none;
+  }
 }

@@ -81,6 +81,14 @@ _Avoid_: Category, topic, keyword
 A real piece of work the Owner showcases, presented as a short overview plus a detailed write-up. Plural: Works.
 _Avoid_: Project, portfolio item, case study
 
+**Place**:
+Where a Photo was taken, from its location. Photos from one Place gather round it on the Graph. It has no page of its own.
+_Avoid_: Location (in prose; the field is still `location`), spot, venue
+
+**Graph**:
+The page that draws everything on the site as one web: Posts, Works and Archive items as nodes, gathered round their Tags, Series, Albums and Places, hung off their sections, joined by shared stacks and the refs between them.
+_Avoid_: Map, network, mind map
+
 **Experiment**:
 A small interactive piece (CSS, Three.js, shader) that runs live on the page in the Playground. It is built in code, unlike Works, which are written.
 _Avoid_: Demo, toy, playground item
