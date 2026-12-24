@@ -1,4 +1,4 @@
-import { getCollection, render } from 'astro:content';
+import { getCollection, getEntry, render } from 'astro:content';
 
 import type { Locale } from '@/i18n/config';
 
@@ -13,7 +13,9 @@ export async function listPosts(locale: Locale): Promise<Post[]> {
     pickLocalized(entries, locale).map(async ({ entry, slug, locale: shown, isFallback, availableLocales }) => {
       const d = entry.data;
       const series = d.series ? seriesMap.get(d.series.id) : undefined;
-      if (d.series && !series) throw new Error(`Post "${slug}" references unknown series "${d.series.id}".`);
+      // A hidden Series is simply left off the Post.
+      if (d.series && !series && !(await getEntry('series', d.series.id)))
+        throw new Error(`Post "${slug}" references unknown series "${d.series.id}".`);
       return {
         slug,
         locale: shown,

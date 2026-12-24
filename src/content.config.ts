@@ -11,9 +11,10 @@ import { z } from 'astro/zod';
 // Keystatic writes `null` or omits keys for empty optional fields; accept both.
 const optionalText = z.string().nullish();
 const optionalDate = z.coerce.date().nullish();
+const visibility = { draft: z.boolean().default(false) };
 const publishing = {
   publishedAt: z.coerce.date(),
-  draft: z.boolean().default(false),
+  ...visibility,
 };
 const tagRefs = z.array(reference('tags')).nullish();
 const albumRefs = z.array(reference('albums')).nullish();
@@ -117,6 +118,7 @@ const albums = defineCollection({
   schema: z.object({
     title: z.string(),
     description: optionalText,
+    ...visibility,
     cover: reference('photos').nullish(),
     order: z.number().int().default(100),
   }),
@@ -127,6 +129,7 @@ const tags = defineCollection({
   schema: z.object({
     name: z.string(),
     description: optionalText,
+    ...visibility,
   }),
 });
 
@@ -135,6 +138,7 @@ const series = defineCollection({
   schema: z.object({
     title: z.string(),
     description: optionalText,
+    ...visibility,
   }),
 });
 

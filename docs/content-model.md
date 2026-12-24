@@ -2,7 +2,9 @@
 
 Terms are defined in `GLOSSARY.md`. Field lists below match `keystatic.config.ts` and `src/content.config.ts`; keep all three in sync.
 
-Common to Posts, Works, Photos and Links: `publishedAt` (date; future dates stay hidden until that day's scheduled rebuild) and `draft` (never published). In `pnpm dev` everything is visible and marked.
+Common to Posts, Works, Photos, Links, Albums, Tags and Series: `draft`, the **Hidden** checkbox in the Studio (off the live site while ticked). Hiding an Album, Tag or Series removes its page and every mention of it; the items in it stay. A `{% ref %}` to a hidden item fails the build.
+
+Common to Posts, Works, Photos and Links: `publishedAt` (date; future dates stay hidden until that day's scheduled rebuild). In `pnpm dev` everything is visible, and hidden Posts are marked.
 
 ## Post: `src/content/posts/{en,id}/<slug>.mdoc`
 

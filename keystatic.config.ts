@@ -77,6 +77,15 @@ const titleAndSlug = (translation: boolean) =>
       : { label: 'Slug', description: 'Becomes the URL. Changing it later breaks links.' },
   });
 
+// Every item has this switch. Stored as `draft`.
+const visibility = {
+  draft: fields.checkbox({
+    label: 'Hidden',
+    description: 'Tick to take this off the live site. Untick to bring it back.',
+    defaultValue: false,
+  }),
+};
+
 const publishing = {
   publishedAt: fields.date({
     label: 'Publish date',
@@ -84,7 +93,7 @@ const publishing = {
     defaultValue: { kind: 'today' },
     validation: { isRequired: true },
   }),
-  draft: fields.checkbox({ label: 'Draft', description: 'Drafts never reach the live site.', defaultValue: false }),
+  ...visibility,
 };
 
 const tagsField = fields.multiRelationship({ label: 'Tags', collection: 'tags' });
@@ -177,7 +186,7 @@ export default config({
       slugField: 'title',
       format: { contentField: 'body' },
       entryLayout: 'content',
-      columns: ['title', 'publishedAt'],
+      columns: ['title', 'publishedAt', 'draft'],
       schema: postSchema(false),
     }),
     postsId: collection({
@@ -186,7 +195,7 @@ export default config({
       slugField: 'title',
       format: { contentField: 'body' },
       entryLayout: 'content',
-      columns: ['title', 'publishedAt'],
+      columns: ['title', 'publishedAt', 'draft'],
       schema: postSchema(true),
     }),
     series: collection({
@@ -194,9 +203,11 @@ export default config({
       path: 'src/content/series/*',
       slugField: 'title',
       format: 'yaml',
+      columns: ['title', 'draft'],
       schema: {
         title: titleAndSlug(false),
         description: fields.text({ label: 'Description', multiline: true }),
+        ...visibility,
       },
     }),
     worksEn: collection({
@@ -205,7 +216,7 @@ export default config({
       slugField: 'title',
       format: { contentField: 'body' },
       entryLayout: 'content',
-      columns: ['title', 'status'],
+      columns: ['title', 'status', 'draft'],
       schema: workSchema(false),
     }),
     worksId: collection({
@@ -214,7 +225,7 @@ export default config({
       slugField: 'title',
       format: { contentField: 'body' },
       entryLayout: 'content',
-      columns: ['title', 'status'],
+      columns: ['title', 'status', 'draft'],
       schema: workSchema(true),
     }),
     photos: collection({
@@ -222,7 +233,7 @@ export default config({
       path: 'src/content/archive/photos/*',
       slugField: 'title',
       format: 'yaml',
-      columns: ['title', 'takenAt'],
+      columns: ['title', 'takenAt', 'draft'],
       schema: {
         title: fields.slug({
           name: { label: 'Title', validation: { isRequired: true } },
@@ -254,7 +265,7 @@ export default config({
       path: 'src/content/archive/links/*',
       slugField: 'title',
       format: 'yaml',
-      columns: ['title', 'publishedAt'],
+      columns: ['title', 'publishedAt', 'draft'],
       schema: {
         title: fields.slug({
           name: { label: 'Title', description: 'Overwritten by the page title on push if left as the URL.' },
@@ -280,9 +291,11 @@ export default config({
       path: 'src/content/albums/*',
       slugField: 'title',
       format: 'yaml',
+      columns: ['title', 'draft'],
       schema: {
         title: titleAndSlug(false),
         description: fields.text({ label: 'Description', multiline: true }),
+        ...visibility,
         cover: fields.relationship({ label: 'Cover photo', collection: 'photos' }),
         order: fields.integer({ label: 'Sort order (lower first)', defaultValue: 100 }),
       },
@@ -292,9 +305,11 @@ export default config({
       path: 'src/content/tags/*',
       slugField: 'name',
       format: 'yaml',
+      columns: ['name', 'draft'],
       schema: {
         name: fields.slug({ name: { label: 'Name', validation: { isRequired: true } } }),
         description: fields.text({ label: 'Description', multiline: true }),
+        ...visibility,
       },
     }),
   },

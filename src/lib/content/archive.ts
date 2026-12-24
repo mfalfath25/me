@@ -83,7 +83,10 @@ export async function listArchiveItems(): Promise<ArchiveItem[]> {
 }
 
 export async function listAlbums(): Promise<Album[]> {
-  const [entries, items] = await Promise.all([getCollection('albums'), listArchiveItems()]);
+  const [entries, items] = await Promise.all([
+    getCollection('albums', ({ data }) => isVisible(data)),
+    listArchiveItems(),
+  ]);
   return entries
     .map(({ id, data: d }) => {
       const albumItems = items.filter((item) => item.albums.includes(id));

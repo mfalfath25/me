@@ -1,17 +1,21 @@
-import { getCollection } from 'astro:content';
+import { getCollection, getEntry } from 'astro:content';
 
 import { DEFAULT_LOCALE, LOCALES, type Locale } from '@/i18n/config';
 
 import type { SeriesSummary, TagSummary } from './types';
 
-/** Drafts and future-dated items are visible in dev only. */
-export function isVisible(item: { draft: boolean; publishedAt: Date }): boolean {
-  if (import.meta.env.DEV) return true;
-  return !item.draft && item.publishedAt.getTime() <= Date.now();
+interface Hideable {
+  draft: boolean;
+  publishedAt?: Date;
 }
 
-export function isHidden(item: { draft: boolean; publishedAt: Date }): boolean {
-  return item.draft || item.publishedAt.getTime() > Date.now();
+/** Hidden and future-dated items are visible in dev only. */
+export function isVisible(item: Hideable): boolean {
+  return import.meta.env.DEV || !isHidden(item);
+}
+
+export function isHidden({ draft, publishedAt }: Hideable): boolean {
+  return draft || (publishedAt != null && publishedAt.getTime() > Date.now());
 }
 
 export const byNewest = (a: { publishedAt: Date }, b: { publishedAt: Date }) =>
@@ -53,30 +57,35 @@ export function pickLocalized<T extends { id: string }>(
   });
 }
 
+/** Visible Tags only. */
 let tagMap: Promise<Map<string, TagSummary & { description: string | null }>> | undefined;
 export function getTagMap() {
-  tagMap ??= getCollection('tags').then(
+  tagMap ??= getCollection('tags', ({ data }) => isVisible(data)).then(
     (tags) =>
       new Map(tags.map((t) => [t.id, { slug: t.id, name: t.data.name, description: t.data.description ?? null }])),
   );
   return tagMap;
 }
 
+/** Visible Series only. */
 let seriesMap: Promise<Map<string, SeriesSummary & { description: string | null }>> | undefined;
 export function getSeriesMap() {
-  seriesMap ??= getCollection('series').then(
+  seriesMap ??= getCollection('series', ({ data }) => isVisible(data)).then(
     (all) =>
       new Map(all.map((s) => [s.id, { slug: s.id, title: s.data.title, description: s.data.description ?? null }])),
   );
   return seriesMap;
 }
 
+/** Hidden Tags are left out; a Tag that does not exist fails the build. */
 export async function resolveTags(refs: { id: string }[] | null | undefined): Promise<TagSummary[]> {
   if (!refs?.length) return [];
   const map = await getTagMap();
-  return refs.map((r) => {
-    const tag = map.get(r.id);
-    if (!tag) throw new Error(`Unknown tag "${r.id}". Create it in the Studio under Tags.`);
-    return { slug: tag.slug, name: tag.name };
-  });
+  const tags: TagSummary[] = [];
+  for (const { id } of refs) {
+    const tag = map.get(id);
+    if (tag) tags.push({ slug: tag.slug, name: tag.name });
+    else if (!(await getEntry('tags', id))) throw new Error(`Unknown tag "${id}". Create it in the Studio under Tags.`);
+  }
+  return tags;
 }
